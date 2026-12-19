@@ -1,0 +1,20 @@
+# PLANKA's web app is a Vite + React single-page app in client/.
+# Building from client/ installs only the frontend dependencies (the repository
+# root's postinstall would also install the Sails.js server and its Python env).
+[build]
+  base = "client"
+  # Vite's config uses a relative base ("./") because the PLANKA server normally
+  # injects the base path. Served statically, asset URLs must be absolute so
+  # deep links such as /boards/123 still load the bundle.
+  command = "npm run build -- --base=/"
+  publish = "dist"
+
+[build.environment]
+  # Matches the Node version used by the project's Dockerfile and server engines.
+  NODE_VERSION = "24"
+
+# Client-side routing (history API): serve index.html for app routes.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
